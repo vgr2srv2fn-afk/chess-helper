@@ -81,7 +81,7 @@
  function failEngine(message){clearEngineTimer();engineGeneration++;engineBusy=false;engineReady=false;$('analyze').disabled=false;disposeWorker();$('analysisState').textContent='Ошибка запуска движка';$('best').textContent=message||'Не удалось запустить Stockfish.'}
  function runAnalysis(){
   if(!engineWorker||!engineReady)return;
-  bestMove=null;drawArrow();engineLines={}$('eval').textContent='…';$('best').textContent='Ищу лучший ход…';$('lines').textContent='';$('analysisState').textContent='Stockfish анализирует позицию…';
+  bestMove=null;drawArrow();engineLines={};$('eval').textContent='…';$('best').textContent='Ищу лучший ход…';$('lines').textContent='';$('analysisState').textContent='Stockfish анализирует позицию…';
   engineWorker.postMessage('ucinewgame');engineWorker.postMessage('position fen '+getFen());engineWorker.postMessage('go depth 13');
   clearEngineTimer();engineLoadTimer=setTimeout(()=>failEngine('Анализ не завершился за 90 секунд.'),90000);
  }
